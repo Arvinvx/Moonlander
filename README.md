@@ -1,10 +1,6 @@
 # Moonlander
 
-A lunar lander simulation with a reinforcement learning agent that learns to control the engine throttle.
-
-I'm building this project to learn how C++ physics, Python, and reinforcement learning work together. It is still in development, and I am experimenting with the reward function and training settings.
-
-**Lander V2.1 is the best model currently available for this project and the recommended version to use.** Lander V1 is old, is no longer recommended, and has been removed from the current files.
+Moonlander is a lunar landing simulation where a reinforcement learning agent learns to control the engine throttle and make a safe landing.
 
 ## How it works
 
@@ -24,24 +20,23 @@ The reward function is in `ai/reward.py`.
 ```text
 .
 ├── ai/
-│   ├── train.py                # PPO training
-│   ├── eval.py                 # Model evaluation
-│   ├── lander_env.py           # Gymnasium environment
-│   ├── reward.py               # Reward rules
-│   └── lander_cpp.pyd          # Compiled Windows extension
+│   ├── train.py
+│   ├── eval.py
+│   ├── lander_env.py
+│   ├── reward.py
+│   └── lander_cpp.pyd
 ├── cpp/
-│   ├── Lander.h                # Simulator interface
-│   ├── Lander.cpp              # Physics and landing logic
-│   ├── bindings.cpp            # Python bindings
-│   └── main.cpp                # Standalone C++ example
+│   ├── Lander.h
+│   ├── Lander.cpp
+│   ├── bindings.cpp
+│   └── main.cpp
 ├── model/
-│   ├── lander-v2.zip           # Earlier checkpoint used for further training
-│   └── lander-v2.1             # Recommended checkpoint (ZIP archive without .zip)
+│   ├── lander-v2.zip
+│   └── lander-v2.1
 ├── experiments/
-│   └── legacy_mlp_agent.py     # Early MLP experiment
+│   └── legacy_mlp_agent.py
 ├── assets/
 │   └── image.png
-├── .gitignore
 └── README.md
 ```
 
