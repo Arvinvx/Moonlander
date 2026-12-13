@@ -17,6 +17,7 @@ PYBIND11_MODULE(lander_cpp, m) {
         .def("move", &Lander::move) // expose the move method to Python and the codes below do the same but different methods
         .def("get_altitude", &Lander::getaltitude)
         .def("get_velocity", &Lander::getVelocity)
+        .def("get_impact_velocity", &Lander::getImpactVelocity)
         .def("get_fuel", &Lander::getFuel)
         .def("get_throttle", &Lander::getThrottle)
         .def("set_throttle", &Lander::setThrottle)

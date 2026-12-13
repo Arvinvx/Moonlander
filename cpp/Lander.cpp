@@ -113,6 +113,7 @@
 
         if (altitude <= 0) { // Question 1: Are we on the ground?
             altitude = 0; // Stop at the surface
+            impactVelocity = velocity; // Preserve contact velocity before stopping.
             
             if (velocity < -5){ // If the lander is moving too fast more than -5 m/s, it crashes (- here means downwards) // Question 2: Did we hit too fast?
                 std::cout << "CRASH! Velocity was: " << velocity << std::endl;

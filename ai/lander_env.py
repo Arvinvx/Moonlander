@@ -66,7 +66,7 @@ class LanderEnv(gym.Env):
         self.fuel_before,
         self.new_fuel,
         1.0,
-        self.new_velocity,
+        self.rocket.get_impact_velocity() if self.crashed else self.new_velocity,
         self.new_altitude,
         self.previous_altitude
     )

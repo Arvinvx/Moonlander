@@ -11,7 +11,8 @@ class Lander {
 
   private:           
     double altitude;        
-    double velocity;  
+    double velocity;
+    double impactVelocity = 0.0;
     double mass;
     double maxThrust;
     double throttle; 
@@ -30,6 +31,7 @@ class Lander {
     double getaltitude() ;
     
     double getVelocity();
+    double getImpactVelocity() const { return impactVelocity; }
 
     double getThrottle();
 

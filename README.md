@@ -50,7 +50,9 @@ The reward function encourages downward progress and safe landings while chargin
 | Fuel used | -0.02 per unit |
 | Flight time | -0.02 per second |
 | Safe landing | +100 |
-| Crash | -100, plus an intended speed penalty |
+| Crash | -100 minus 2 points per m/s of impact speed |
 | Timeout | -200 |
 
-These terms are added together each step. The intended crash penalty includes `-2 × abs(velocity)`, but the C++ simulator resets velocity to zero on ground contact before Python reads it. This means the extra speed penalty currently adds nothing.
+These terms are added together each step. The simulator saves the impact velocity before setting the stopped lander's velocity to zero. A crash at 6 m/s costs 112 points, while a crash at 60 m/s costs 220 points, before other terms.
+
+The original V2 and V2.1 checkpoints predate this fix. Their weights are unchanged. The correction affects crash rewards during evaluation and future training.
